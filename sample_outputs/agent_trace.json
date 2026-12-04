@@ -1,0 +1,173 @@
+{
+  "status": "COMPLETED",
+  "planner": "rules",
+  "goals": [
+    "cob_order",
+    "out_of_pocket",
+    "preauth_letters",
+    "pt_claim"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "phase": "INTAKE",
+      "tool": "understand_query",
+      "rationale": "first applicable of 1 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 2,
+      "phase": "INTAKE",
+      "tool": "extract_mri",
+      "rationale": "first applicable of 3 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 3,
+      "phase": "INTAKE",
+      "tool": "extract_invoice",
+      "rationale": "first applicable of 2 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 4,
+      "phase": "INTAKE",
+      "tool": "extract_estimate",
+      "rationale": "first applicable of 1 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 5,
+      "phase": "CODING",
+      "tool": "code_services",
+      "rationale": "first applicable of 1 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 6,
+      "phase": "CODING",
+      "tool": "verify_clinical",
+      "rationale": "first applicable of 2 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 7,
+      "phase": "COVERAGE",
+      "tool": "fetch_coverage",
+      "rationale": "first applicable of 1 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 8,
+      "phase": "COVERAGE",
+      "tool": "determine_cob",
+      "rationale": "first applicable of 2 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 9,
+      "phase": "AUTHORIZATION",
+      "tool": "check_preauth",
+      "rationale": "first applicable of 2 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 10,
+      "phase": "ADJUDICATION",
+      "tool": "adjudicate",
+      "rationale": "first applicable of 1 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 11,
+      "phase": "AUTHORIZATION",
+      "tool": "draft_preauth",
+      "rationale": "first applicable of 5 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 12,
+      "phase": "AUTHORIZATION",
+      "tool": "submit_preauth",
+      "rationale": "first applicable of 5 option(s) that advance an unmet goal",
+      "outcome": "rejected -> redo draft_preauth",
+      "problems": [
+        "Insurer2 asks for: acl_imaging_evidence, medical_necessity, meniscus_imaging_evidence, cob_declaration",
+        "Insurer1 asks for: acl_imaging_evidence, medical_necessity, meniscus_imaging_evidence, cob_declaration, primary_insurer_details, expected_primary_payment"
+      ]
+    },
+    {
+      "step": 13,
+      "phase": "AUTHORIZATION",
+      "tool": "draft_preauth",
+      "rationale": "first applicable of 5 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 14,
+      "phase": "AUTHORIZATION",
+      "tool": "submit_preauth",
+      "rationale": "first applicable of 5 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 15,
+      "phase": "DELIVERY",
+      "tool": "write_letters",
+      "rationale": "first applicable of 5 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 16,
+      "phase": "DELIVERY",
+      "tool": "write_pt_cover",
+      "rationale": "first applicable of 4 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 17,
+      "phase": "DELIVERY",
+      "tool": "write_breakdown",
+      "rationale": "first applicable of 3 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 18,
+      "phase": "DELIVERY",
+      "tool": "render_cost_flow",
+      "rationale": "first applicable of 2 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    },
+    {
+      "step": 19,
+      "phase": "DELIVERY",
+      "tool": "brief_audio",
+      "rationale": "first applicable of 1 option(s) that advance an unmet goal",
+      "outcome": "accepted",
+      "problems": []
+    }
+  ],
+  "open_items": [
+    "PT invoice has no CPT/ICD-10 codes: inferred codes need confirmation by the physiotherapy clinic.",
+    "Surgeon must examine, review and sign both pre-authorization letters (registration number required).",
+    "Surgeon to add physical examination findings and any conservative treatment tried; neither is in the inputs.",
+    "Ask the hospital for implant, anaesthesia, room and consumable charges: the estimate lists procedure fees only."
+  ]
+}
