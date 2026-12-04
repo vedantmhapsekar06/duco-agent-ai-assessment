@@ -1,0 +1,780 @@
+{
+  "orders": {
+    "CLM-PT-PRIYA": {
+      "patient": "Priya Sen",
+      "primary": "Insurer1",
+      "secondary": "Insurer2",
+      "reason": "Priya Sen is the primary policyholder on Plan A (Insurer1) and a dependent on Plan B (Insurer2); non-dependent rule applies."
+    },
+    "CLM-SX-AARAV": {
+      "patient": "Aarav Sen",
+      "primary": "Insurer2",
+      "secondary": "Insurer1",
+      "reason": "Aarav Sen is the primary policyholder on Plan B (Insurer2) and a dependent on Plan A (Insurer1); non-dependent rule applies."
+    }
+  },
+  "recommended": {
+    "claims": [
+      {
+        "claim_id": "CLM-PT-PRIYA",
+        "patient": "Priya Sen",
+        "type": "therapy",
+        "description": "Physical therapy for chronic lower back pain",
+        "service_date": "2026-10-05",
+        "billed": 30000,
+        "allowed": 30000,
+        "provider_write_off": 0,
+        "order": {
+          "patient": "Priya Sen",
+          "primary": "Insurer1",
+          "secondary": "Insurer2",
+          "reason": "Priya Sen is the primary policyholder on Plan A (Insurer1) and a dependent on Plan B (Insurer2); non-dependent rule applies."
+        },
+        "steps": [
+          {
+            "insurer": "Insurer1",
+            "position": "primary",
+            "allowed": 30000,
+            "deductible": 10000,
+            "coinsurance": 4000,
+            "penalty": 0,
+            "over_sum_insured": 0,
+            "plan_pays": 16000,
+            "member_share": 14000,
+            "paid": 16000,
+            "unpaid_after": 14000,
+            "accumulators_before": {
+              "member_deductible": 0,
+              "family_deductible": 0,
+              "member_oop": 0,
+              "family_oop": 0,
+              "sum_insured_used": 0
+            },
+            "accumulators_after": {
+              "member_deductible": 10000,
+              "family_deductible": 10000,
+              "member_oop": 14000,
+              "family_oop": 14000,
+              "sum_insured_used": 16000
+            }
+          },
+          {
+            "insurer": "Insurer2",
+            "position": "secondary",
+            "allowed": 30000,
+            "deductible": 15000,
+            "coinsurance": 3000,
+            "penalty": 0,
+            "over_sum_insured": 0,
+            "plan_pays": 12000,
+            "member_share": 18000,
+            "method": "standard",
+            "normal_liability": 12000,
+            "paid": 12000,
+            "unpaid_after": 2000,
+            "accumulators_before": {
+              "member_deductible": 0,
+              "family_deductible": 0,
+              "member_oop": 0,
+              "family_oop": 0,
+              "sum_insured_used": 0
+            },
+            "accumulators_after": {
+              "member_deductible": 15000,
+              "family_deductible": 15000,
+              "member_oop": 2000,
+              "family_oop": 2000,
+              "sum_insured_used": 12000
+            }
+          }
+        ],
+        "patient_pays": 2000
+      },
+      {
+        "claim_id": "CLM-SX-AARAV",
+        "patient": "Aarav Sen",
+        "type": "surgery",
+        "description": "Arthroscopic ACL reconstruction with meniscectomy, right knee",
+        "service_date": "2026-12-18",
+        "billed": 450000,
+        "allowed": 450000,
+        "provider_write_off": 0,
+        "order": {
+          "patient": "Aarav Sen",
+          "primary": "Insurer2",
+          "secondary": "Insurer1",
+          "reason": "Aarav Sen is the primary policyholder on Plan B (Insurer2) and a dependent on Plan A (Insurer1); non-dependent rule applies."
+        },
+        "steps": [
+          {
+            "insurer": "Insurer2",
+            "position": "primary",
+            "allowed": 450000,
+            "deductible": 10000,
+            "coinsurance": 88000,
+            "penalty": 0,
+            "over_sum_insured": 0,
+            "plan_pays": 352000,
+            "member_share": 98000,
+            "paid": 352000,
+            "unpaid_after": 98000,
+            "accumulators_before": {
+              "member_deductible": 0,
+              "family_deductible": 15000,
+              "member_oop": 0,
+              "family_oop": 2000,
+              "sum_insured_used": 12000
+            },
+            "accumulators_after": {
+              "member_deductible": 10000,
+              "family_deductible": 25000,
+              "member_oop": 98000,
+              "family_oop": 100000,
+              "sum_insured_used": 364000
+            }
+          },
+          {
+            "insurer": "Insurer1",
+            "position": "secondary",
+            "allowed": 450000,
+            "deductible": 10000,
+            "coinsurance": 88000,
+            "penalty": 0,
+            "over_sum_insured": 0,
+            "plan_pays": 352000,
+            "member_share": 98000,
+            "method": "standard",
+            "normal_liability": 352000,
+            "paid": 98000,
+            "unpaid_after": 0,
+            "accumulators_before": {
+              "member_deductible": 0,
+              "family_deductible": 10000,
+              "member_oop": 0,
+              "family_oop": 14000,
+              "sum_insured_used": 16000
+            },
+            "accumulators_after": {
+              "member_deductible": 10000,
+              "family_deductible": 20000,
+              "member_oop": 0,
+              "family_oop": 14000,
+              "sum_insured_used": 114000
+            }
+          }
+        ],
+        "patient_pays": 0
+      }
+    ],
+    "totals": {
+      "billed": 480000,
+      "allowed": 480000,
+      "provider_write_off": 0,
+      "paid_by": {
+        "Insurer1": 114000,
+        "Insurer2": 364000
+      },
+      "patient_pays": 2000
+    }
+  },
+  "scenarios": {
+    "contractual_cob": {
+      "claims": [
+        {
+          "claim_id": "CLM-PT-PRIYA",
+          "patient": "Priya Sen",
+          "type": "therapy",
+          "description": "Physical therapy for chronic lower back pain",
+          "service_date": "2026-10-05",
+          "billed": 30000,
+          "allowed": 30000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Priya Sen",
+            "primary": "Insurer1",
+            "secondary": "Insurer2",
+            "reason": "Priya Sen is the primary policyholder on Plan A (Insurer1) and a dependent on Plan B (Insurer2); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer1",
+              "position": "primary",
+              "allowed": 30000,
+              "deductible": 10000,
+              "coinsurance": 4000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 16000,
+              "member_share": 14000,
+              "paid": 16000,
+              "unpaid_after": 14000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 10000,
+                "member_oop": 14000,
+                "family_oop": 14000,
+                "sum_insured_used": 16000
+              }
+            },
+            {
+              "insurer": "Insurer2",
+              "position": "secondary",
+              "allowed": 30000,
+              "deductible": 15000,
+              "coinsurance": 3000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 12000,
+              "member_share": 18000,
+              "method": "standard",
+              "normal_liability": 12000,
+              "paid": 12000,
+              "unpaid_after": 2000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 15000,
+                "family_deductible": 15000,
+                "member_oop": 2000,
+                "family_oop": 2000,
+                "sum_insured_used": 12000
+              }
+            }
+          ],
+          "patient_pays": 2000
+        },
+        {
+          "claim_id": "CLM-SX-AARAV",
+          "patient": "Aarav Sen",
+          "type": "surgery",
+          "description": "Arthroscopic ACL reconstruction with meniscectomy, right knee",
+          "service_date": "2026-12-18",
+          "billed": 450000,
+          "allowed": 450000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Aarav Sen",
+            "primary": "Insurer2",
+            "secondary": "Insurer1",
+            "reason": "Aarav Sen is the primary policyholder on Plan B (Insurer2) and a dependent on Plan A (Insurer1); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer2",
+              "position": "primary",
+              "allowed": 450000,
+              "deductible": 10000,
+              "coinsurance": 88000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 352000,
+              "member_share": 98000,
+              "paid": 352000,
+              "unpaid_after": 98000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 15000,
+                "member_oop": 0,
+                "family_oop": 2000,
+                "sum_insured_used": 12000
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 25000,
+                "member_oop": 98000,
+                "family_oop": 100000,
+                "sum_insured_used": 364000
+              }
+            },
+            {
+              "insurer": "Insurer1",
+              "position": "secondary",
+              "allowed": 450000,
+              "deductible": 10000,
+              "coinsurance": 88000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 352000,
+              "member_share": 98000,
+              "method": "standard",
+              "normal_liability": 352000,
+              "paid": 98000,
+              "unpaid_after": 0,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 10000,
+                "member_oop": 0,
+                "family_oop": 14000,
+                "sum_insured_used": 16000
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 20000,
+                "member_oop": 0,
+                "family_oop": 14000,
+                "sum_insured_used": 114000
+              }
+            }
+          ],
+          "patient_pays": 0
+        }
+      ],
+      "totals": {
+        "billed": 480000,
+        "allowed": 480000,
+        "provider_write_off": 0,
+        "paid_by": {
+          "Insurer1": 114000,
+          "Insurer2": 364000
+        },
+        "patient_pays": 2000
+      }
+    },
+    "primary_plan_only": {
+      "claims": [
+        {
+          "claim_id": "CLM-PT-PRIYA",
+          "patient": "Priya Sen",
+          "type": "therapy",
+          "description": "Physical therapy for chronic lower back pain",
+          "service_date": "2026-10-05",
+          "billed": 30000,
+          "allowed": 30000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Priya Sen",
+            "primary": "Insurer1",
+            "secondary": null,
+            "reason": "Priya Sen is the primary policyholder on Plan A (Insurer1) and a dependent on Plan B (Insurer2); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer1",
+              "position": "primary",
+              "allowed": 30000,
+              "deductible": 10000,
+              "coinsurance": 4000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 16000,
+              "member_share": 14000,
+              "paid": 16000,
+              "unpaid_after": 14000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 10000,
+                "member_oop": 14000,
+                "family_oop": 14000,
+                "sum_insured_used": 16000
+              }
+            }
+          ],
+          "patient_pays": 14000
+        },
+        {
+          "claim_id": "CLM-SX-AARAV",
+          "patient": "Aarav Sen",
+          "type": "surgery",
+          "description": "Arthroscopic ACL reconstruction with meniscectomy, right knee",
+          "service_date": "2026-12-18",
+          "billed": 450000,
+          "allowed": 450000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Aarav Sen",
+            "primary": "Insurer2",
+            "secondary": null,
+            "reason": "Aarav Sen is the primary policyholder on Plan B (Insurer2) and a dependent on Plan A (Insurer1); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer2",
+              "position": "primary",
+              "allowed": 450000,
+              "deductible": 15000,
+              "coinsurance": 87000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 348000,
+              "member_share": 102000,
+              "paid": 348000,
+              "unpaid_after": 102000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 15000,
+                "family_deductible": 15000,
+                "member_oop": 102000,
+                "family_oop": 102000,
+                "sum_insured_used": 348000
+              }
+            }
+          ],
+          "patient_pays": 102000
+        }
+      ],
+      "totals": {
+        "billed": 480000,
+        "allowed": 480000,
+        "provider_write_off": 0,
+        "paid_by": {
+          "Insurer1": 16000,
+          "Insurer2": 348000
+        },
+        "patient_pays": 116000
+      }
+    },
+    "reverse_order_election": {
+      "claims": [
+        {
+          "claim_id": "CLM-PT-PRIYA",
+          "patient": "Priya Sen",
+          "type": "therapy",
+          "description": "Physical therapy for chronic lower back pain",
+          "service_date": "2026-10-05",
+          "billed": 30000,
+          "allowed": 30000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Priya Sen",
+            "primary": "Insurer2",
+            "secondary": "Insurer1",
+            "reason": "Priya Sen is the primary policyholder on Plan A (Insurer1) and a dependent on Plan B (Insurer2); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer2",
+              "position": "primary",
+              "allowed": 30000,
+              "deductible": 15000,
+              "coinsurance": 3000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 12000,
+              "member_share": 18000,
+              "paid": 12000,
+              "unpaid_after": 18000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 15000,
+                "family_deductible": 15000,
+                "member_oop": 18000,
+                "family_oop": 18000,
+                "sum_insured_used": 12000
+              }
+            },
+            {
+              "insurer": "Insurer1",
+              "position": "secondary",
+              "allowed": 30000,
+              "deductible": 10000,
+              "coinsurance": 4000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 16000,
+              "member_share": 14000,
+              "method": "standard",
+              "normal_liability": 16000,
+              "paid": 16000,
+              "unpaid_after": 2000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 10000,
+                "member_oop": 2000,
+                "family_oop": 2000,
+                "sum_insured_used": 16000
+              }
+            }
+          ],
+          "patient_pays": 2000
+        },
+        {
+          "claim_id": "CLM-SX-AARAV",
+          "patient": "Aarav Sen",
+          "type": "surgery",
+          "description": "Arthroscopic ACL reconstruction with meniscectomy, right knee",
+          "service_date": "2026-12-18",
+          "billed": 450000,
+          "allowed": 450000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Aarav Sen",
+            "primary": "Insurer1",
+            "secondary": "Insurer2",
+            "reason": "Aarav Sen is the primary policyholder on Plan B (Insurer2) and a dependent on Plan A (Insurer1); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer1",
+              "position": "primary",
+              "allowed": 450000,
+              "deductible": 10000,
+              "coinsurance": 88000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 352000,
+              "member_share": 98000,
+              "paid": 352000,
+              "unpaid_after": 98000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 10000,
+                "member_oop": 0,
+                "family_oop": 2000,
+                "sum_insured_used": 16000
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 20000,
+                "member_oop": 98000,
+                "family_oop": 100000,
+                "sum_insured_used": 368000
+              }
+            },
+            {
+              "insurer": "Insurer2",
+              "position": "secondary",
+              "allowed": 450000,
+              "deductible": 10000,
+              "coinsurance": 88000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 352000,
+              "member_share": 98000,
+              "method": "standard",
+              "normal_liability": 352000,
+              "paid": 98000,
+              "unpaid_after": 0,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 15000,
+                "member_oop": 0,
+                "family_oop": 18000,
+                "sum_insured_used": 12000
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 25000,
+                "member_oop": 0,
+                "family_oop": 18000,
+                "sum_insured_used": 110000
+              }
+            }
+          ],
+          "patient_pays": 0
+        }
+      ],
+      "totals": {
+        "billed": 480000,
+        "allowed": 480000,
+        "provider_write_off": 0,
+        "paid_by": {
+          "Insurer1": 368000,
+          "Insurer2": 110000
+        },
+        "patient_pays": 2000
+      }
+    },
+    "surgery_without_preauth": {
+      "claims": [
+        {
+          "claim_id": "CLM-PT-PRIYA",
+          "patient": "Priya Sen",
+          "type": "therapy",
+          "description": "Physical therapy for chronic lower back pain",
+          "service_date": "2026-10-05",
+          "billed": 30000,
+          "allowed": 30000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Priya Sen",
+            "primary": "Insurer1",
+            "secondary": "Insurer2",
+            "reason": "Priya Sen is the primary policyholder on Plan A (Insurer1) and a dependent on Plan B (Insurer2); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer1",
+              "position": "primary",
+              "allowed": 30000,
+              "deductible": 10000,
+              "coinsurance": 4000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 16000,
+              "member_share": 14000,
+              "paid": 16000,
+              "unpaid_after": 14000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 10000,
+                "member_oop": 14000,
+                "family_oop": 14000,
+                "sum_insured_used": 16000
+              }
+            },
+            {
+              "insurer": "Insurer2",
+              "position": "secondary",
+              "allowed": 30000,
+              "deductible": 15000,
+              "coinsurance": 3000,
+              "penalty": 0,
+              "over_sum_insured": 0,
+              "plan_pays": 12000,
+              "member_share": 18000,
+              "method": "standard",
+              "normal_liability": 12000,
+              "paid": 12000,
+              "unpaid_after": 2000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 0,
+                "member_oop": 0,
+                "family_oop": 0,
+                "sum_insured_used": 0
+              },
+              "accumulators_after": {
+                "member_deductible": 15000,
+                "family_deductible": 15000,
+                "member_oop": 2000,
+                "family_oop": 2000,
+                "sum_insured_used": 12000
+              }
+            }
+          ],
+          "patient_pays": 2000
+        },
+        {
+          "claim_id": "CLM-SX-AARAV",
+          "patient": "Aarav Sen",
+          "type": "surgery",
+          "description": "Arthroscopic ACL reconstruction with meniscectomy, right knee",
+          "service_date": "2026-12-18",
+          "billed": 450000,
+          "allowed": 450000,
+          "provider_write_off": 0,
+          "order": {
+            "patient": "Aarav Sen",
+            "primary": "Insurer2",
+            "secondary": "Insurer1",
+            "reason": "Aarav Sen is the primary policyholder on Plan B (Insurer2) and a dependent on Plan A (Insurer1); non-dependent rule applies."
+          },
+          "steps": [
+            {
+              "insurer": "Insurer2",
+              "position": "primary",
+              "allowed": 450000,
+              "deductible": 10000,
+              "coinsurance": 88000,
+              "penalty": 176000,
+              "over_sum_insured": 0,
+              "plan_pays": 176000,
+              "member_share": 274000,
+              "paid": 176000,
+              "unpaid_after": 274000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 15000,
+                "member_oop": 0,
+                "family_oop": 2000,
+                "sum_insured_used": 12000
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 25000,
+                "member_oop": 98000,
+                "family_oop": 100000,
+                "sum_insured_used": 188000
+              }
+            },
+            {
+              "insurer": "Insurer1",
+              "position": "secondary",
+              "allowed": 450000,
+              "deductible": 10000,
+              "coinsurance": 88000,
+              "penalty": 176000,
+              "over_sum_insured": 0,
+              "plan_pays": 176000,
+              "member_share": 274000,
+              "method": "standard",
+              "normal_liability": 176000,
+              "paid": 176000,
+              "unpaid_after": 98000,
+              "accumulators_before": {
+                "member_deductible": 0,
+                "family_deductible": 10000,
+                "member_oop": 0,
+                "family_oop": 14000,
+                "sum_insured_used": 16000
+              },
+              "accumulators_after": {
+                "member_deductible": 10000,
+                "family_deductible": 20000,
+                "member_oop": 98000,
+                "family_oop": 112000,
+                "sum_insured_used": 192000
+              }
+            }
+          ],
+          "patient_pays": 98000
+        }
+      ],
+      "totals": {
+        "billed": 480000,
+        "allowed": 480000,
+        "provider_write_off": 0,
+        "paid_by": {
+          "Insurer1": 192000,
+          "Insurer2": 188000
+        },
+        "patient_pays": 100000
+      }
+    }
+  }
+}

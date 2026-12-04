@@ -1,0 +1,15 @@
+flowchart LR
+  B0["Priya Sen therapy bill<br/>₹30,000"]
+  P0["Insurer1 primary<br/>pays ₹16,000"]
+  S0["Insurer2 secondary<br/>pays ₹12,000"]
+  Y0(["You pay ₹2,000"])
+  B0 --> P0
+  P0 -->|"balance ₹14,000"| S0
+  S0 -->|"left ₹2,000"| Y0
+  B1["Aarav Sen surgery bill<br/>₹4,50,000"]
+  P1["Insurer2 primary<br/>pays ₹3,52,000"]
+  S1["Insurer1 secondary<br/>pays ₹98,000"]
+  Y1(["You pay ₹0"])
+  B1 --> P1
+  P1 -->|"balance ₹98,000"| S1
+  S1 -->|"left ₹0"| Y1
