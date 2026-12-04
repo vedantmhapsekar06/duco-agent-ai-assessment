@@ -1,0 +1,8 @@
+matplotlib>=3.9
+numpy>=1.26
+pillow>=11,<13
+pypdf>=5
+rapidocr-onnxruntime>=1.2.3
+reportlab>=4
+# Optional, only for --planner claude / --allow-llm-vision:
+# anthropic
