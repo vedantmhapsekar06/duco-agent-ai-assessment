@@ -1,0 +1,26 @@
+name: main-guard
+
+# Server-side detection: fails if a commit reaches main without a pull request.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  require-pull-request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the commit came from a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          count=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq length)
+          if [ "$count" -eq 0 ]; then
+            echo "::error::Commit $SHA was pushed to main without a pull request."
+            exit 1
+          fi
