@@ -1,0 +1,45 @@
+{
+  "_note": "Synthetic policy terms. The problem statement gives no benefit schedule, so these are assumptions; edit them here.",
+  "Insurer1": {
+    "plan_name": "Plan A",
+    "policy_number": "INS1-CORP-448120",
+    "policy_year": "01-Apr-2026 to 31-Mar-2027",
+    "policyholder": "Priya Sen",
+    "members": {"Priya Sen": "INS1-0001", "Aarav Sen": "INS1-0002"},
+    "terms": {
+      "deductible_individual": 10000,
+      "deductible_family": 25000,
+      "patient_coinsurance": "0.20",
+      "oop_max_individual": 100000,
+      "oop_max_family": 200000,
+      "sum_insured": 1000000,
+      "cob_method": "standard",
+      "no_preauth_benefit_reduction": "0.50",
+      "multiple_procedure_secondary_pct": "1.00",
+      "fee_schedule": {"29888": 350000, "29881": 100000, "97161": 3000, "97110": 3000}
+    },
+    "preauth": {"required_cpt": ["29888", "29881"], "pt_sessions_without_preauth": 12},
+    "accumulators": {"family": {"deductible": 0, "oop": 0, "sum_insured_used": 0}, "members": {}}
+  },
+  "Insurer2": {
+    "plan_name": "Plan B",
+    "policy_number": "INS2-CORP-901377",
+    "policy_year": "01-Apr-2026 to 31-Mar-2027",
+    "policyholder": "Aarav Sen",
+    "members": {"Aarav Sen": "INS2-0001", "Priya Sen": "INS2-0002"},
+    "terms": {
+      "deductible_individual": 15000,
+      "deductible_family": 25000,
+      "patient_coinsurance": "0.20",
+      "oop_max_individual": 150000,
+      "oop_max_family": 250000,
+      "sum_insured": 750000,
+      "cob_method": "standard",
+      "no_preauth_benefit_reduction": "0.50",
+      "multiple_procedure_secondary_pct": "1.00",
+      "fee_schedule": {"29888": 350000, "29881": 100000, "97161": 3000, "97110": 3000}
+    },
+    "preauth": {"required_cpt": ["29888", "29881"], "pt_sessions_without_preauth": 12},
+    "accumulators": {"family": {"deductible": 0, "oop": 0, "sum_insured_used": 0}, "members": {}}
+  }
+}
